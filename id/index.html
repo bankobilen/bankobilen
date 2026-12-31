@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id" class="" dir="ltr"><head>
+<meta charset="utf-8">
+<title>Banko Bilen: Skor langsung dan analisis pertandingan dalam satu aplikasi</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ikuti laga dari liga di seluruh dunia secara langsung dan baca analisis pakar untuk pertandingan hari ini. Ada gol di laga yang kamu ikuti? Kamu langsung tahu.">
+<meta name="theme-color" content="#06180f">
+<link rel="icon" href="../img/ikon.png">
+<link rel="stylesheet" href="../yazi/yazi.css">
+<link rel="canonical" href="https://bankobilenapp.com/id/">
+<link rel="alternate" hreflang="tr" href="https://bankobilenapp.com/tr/">
+<link rel="alternate" hreflang="en" href="https://bankobilenapp.com/en/">
+<link rel="alternate" hreflang="de" href="https://bankobilenapp.com/de/">
+<link rel="alternate" hreflang="fr" href="https://bankobilenapp.com/fr/">
+<link rel="alternate" hreflang="es" href="https://bankobilenapp.com/es/">
+<link rel="alternate" hreflang="it" href="https://bankobilenapp.com/it/">
+<link rel="alternate" hreflang="pt" href="https://bankobilenapp.com/pt/">
+<link rel="alternate" hreflang="ar" href="https://bankobilenapp.com/ar/">
+<link rel="alternate" hreflang="ru" href="https://bankobilenapp.com/ru/">
+<link rel="alternate" hreflang="sw" href="https://bankobilenapp.com/sw/">
+<link rel="alternate" hreflang="id" href="https://bankobilenapp.com/id/">
+<link rel="alternate" hreflang="el" href="https://bankobilenapp.com/el/">
+<link rel="alternate" hreflang="pl" href="https://bankobilenapp.com/pl/">
+<link rel="alternate" hreflang="ro" href="https://bankobilenapp.com/ro/">
+<link rel="alternate" hreflang="hr" href="https://bankobilenapp.com/hr/">
+<link rel="alternate" hreflang="hu" href="https://bankobilenapp.com/hu/">
+<link rel="alternate" hreflang="nl" href="https://bankobilenapp.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://bankobilenapp.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Banko Bilen">
+<meta property="og:title" content="Skor langsung dan analisis pertandingan dalam satu aplikasi">
+<meta property="og:description" content="Ikuti laga dari liga di seluruh dunia secara langsung dan baca analisis pakar untuk pertandingan hari ini. Ada gol di laga yang kamu ikuti? Kamu langsung tahu.">
+<meta property="og:url" content="https://bankobilenapp.com/id/">
+<meta property="og:image" content="https://bankobilenapp.com/img/id/afis.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--gece:#06180f;--koyu:#0a2518;--orta:#12402a;--cim:#1d7a49;--lime:#c6f432;--ink:#0b2016;--soluk:#53665a;--ac:#f3f7f2;--cizgi:#dde6de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:500 17px/1.65 Manrope,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,68px);line-height:1.05;letter-spacing:-.04em}
+h2{font-size:clamp(31px,3.7vw,48px)}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.3}
+p{margin:0;max-width:58ch;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--cim);outline-offset:3px;border-radius:8px}
+.koyu :focus-visible,header :focus-visible{outline-color:var(--lime)}
+.en{width:min(1180px,100% - 40px);margin-inline:auto}
+.bant{padding-block:clamp(76px,9.5vw,136px)}
+.gir{font-size:18px;margin-top:18px;color:var(--soluk)}
+.koyu{color:#fff;background:var(--gece)}
+.koyu .gir,.koyu .alt{color:#b4c9bb}
+.orta{text-align:center}.orta p{margin-inline:auto}
+
+header{position:sticky;top:0;z-index:9;background:#06180fc4;backdrop-filter:blur(14px);color:#fff}
+header .en{display:flex;align-items:center;gap:36px;height:76px}
+.marka{display:flex;align-items:center;gap:12px;font:600 23px/1 Oswald,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.marka i{font-style:normal;color:var(--lime)}
+.marka img{width:44px;height:44px;border-radius:12px}
+header .marka{margin-inline-end:auto}
+nav{display:flex;gap:26px;white-space:nowrap;font-weight:600;font-size:15px;color:#cfe0d4}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{color:#fff}
+.dug{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:46px;padding:10px 20px;border-radius:12px;background:var(--lime);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .15s}
+.dug:hover{background:#d8ff57}
+.mag{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.orta .mag{justify-content:center}
+.mag .dug{min-height:58px;padding-inline:26px;font-size:16px;border-radius:14px}
+.mag .iki{background:#fff}.mag .iki:hover{background:#e6f0e8}
+.mag svg{width:21px;height:21px;flex:none}
+.bekle main,.bekle footer{visibility:hidden}
+[dir=rtl] :is(h1,h2,h3,summary){letter-spacing:0;line-height:1.35}
+.dilsec{position:relative;display:flex;align-items:center}
+.dilsec svg{position:absolute;inset-inline-start:12px;width:18px;height:18px;fill:none;stroke:#cfe0d4;stroke-width:1.8;pointer-events:none}
+.dilsec select{appearance:none;background:#ffffff14;color:#fff;border:0;border-radius:12px;min-height:46px;padding:0 16px 0 38px;font:600 16px Manrope,"Noto Sans Arabic",sans-serif;cursor:pointer;max-width:170px}
+[dir=rtl] .dilsec select{padding:0 38px 0 16px}
+.dilsec option{color:var(--ink);background:#fff}
+.diller a{text-decoration:none;display:inline-block}
+.diller :is(button,a){background:none;border:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer}
+.diller :is(button,a):hover,.diller :is(button,a)[aria-current]{color:var(--cim);text-decoration:underline;text-underline-offset:5px}
+.kucuk{font-size:14px;line-height:1.6}
+
+.tel{border:8px solid #020a06;border-radius:44px;overflow:hidden;background:#020a06;box-shadow:0 0 0 1.5px #4a6b58,0 40px 80px #0009}
+.tel img{width:100%;border-radius:36px}
+
+.kapak{position:relative;overflow:clip;margin-top:-76px;padding-top:calc(76px + clamp(44px,7vh,76px));background:radial-gradient(60% 46% at 50% 62%,#2a8a4e 0,#17593699 45%,#0000 100%),radial-gradient(38% 60% at 6% -8%,#d9ffe52e,#0000),radial-gradient(38% 60% at 94% -8%,#d9ffe52e,#0000),var(--gece)}
+.kapak .en{position:relative;z-index:1}
+.kapak .gir{font-size:19px;color:#c9dccf}
+.kapak .kucuk{margin-top:16px;color:#a9c1b1}
+.zemin{position:absolute;left:50%;bottom:0;width:1900px;height:430px;transform:translateX(-50%);perspective:700px;perspective-origin:50% 0;-webkit-mask:linear-gradient(#0000,#000 60%);mask:linear-gradient(#0000,#000 60%)}
+.zemin svg{position:absolute;left:0;bottom:-120px;width:100%;height:760px;transform:rotateX(62deg);transform-origin:50% 100%}
+.sahne{position:relative;height:clamp(400px,50vw,560px);margin-top:52px;perspective:1600px}
+.sahne .tel{position:absolute;top:0;left:50%}
+.sahne .on{width:310px;margin-left:-155px;z-index:2}
+.sahne .sol,.sahne .sag{width:272px;top:64px}
+.sahne .sol{margin-left:-440px;transform:rotateY(20deg)}
+.sahne .sag{margin-left:168px;transform:rotateY(-20deg)}
+.gol{width:max-content;position:absolute;z-index:3;left:50%;top:232px;margin-left:110px;display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:12px 20px 12px 12px;font-size:14px;line-height:1.4;text-align:start;box-shadow:0 20px 50px #0008;animation:gel .6s .5s cubic-bezier(.2,1.2,.4,1) backwards}
+.gol b{display:block;font-size:16px}
+.gol img{width:44px;height:44px;border-radius:11px}
+@keyframes gel{from{transform:translateY(-26px);opacity:0}}
+
+.mac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,88px);align-items:center}
+.sec{display:grid;gap:6px;margin-block-start:34px;margin-inline-start:-22px}
+.sec button{display:block;width:100%;text-align:start;background:none;border:0;border-radius:18px;padding:17px 22px;font:inherit;color:var(--soluk);cursor:pointer}
+.sec button:hover h3,.sec [aria-selected=true] h3{color:var(--ink)}
+.sec h3{color:var(--soluk)}
+.sec .alt{display:none;margin-top:6px;font-size:16px}
+.sec [aria-selected=true]{background:var(--ac)}
+.sec [aria-selected=true] .alt{display:block}
+.pano{border-radius:36px;height:640px;overflow:hidden;display:flex;justify-content:center;padding-top:56px;background:radial-gradient(70% 60% at 50% 40%,#2f9557,#0000),linear-gradient(#145233,#0a2a1a)}
+.pano .tel{width:320px;height:740px;flex:none}
+.pano img[hidden]{display:none}
+
+.uclu{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px;margin-top:60px}
+.uclu>div{border-radius:30px;background:var(--koyu);padding:34px 32px 0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:34px}
+.uclu>div:first-child{background:radial-gradient(90% 60% at 50% 100%,#2a8a4e,#0000),var(--orta)}
+.uclu p{margin-top:8px;color:#b4c9bb;font-size:16px}
+.uclu .tel{width:min(290px,100%);height:360px;margin-inline:auto;border-bottom:0;border-radius:38px 38px 0 0}
+.uclu .tel img{border-radius:30px 30px 0 0}
+
+.plan svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.uye{background:var(--ac)}
+.planlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px;text-align:start}
+.plan{background:#fff;border-radius:28px;padding:36px 32px}
+.plan.vip{background:var(--gece);color:#fff}
+.plan h3{font-size:28px}
+.plan>p{margin-top:8px;color:var(--soluk);font-size:16px}.plan.vip>p{color:#b4c9bb}
+.plan ul{list-style:none;padding:24px 0 0;margin:22px 0 0;border-top:1px solid var(--cizgi);display:grid;gap:14px;font-size:16px;line-height:1.45}
+.plan.vip ul{border-color:#ffffff24}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px}
+.plan svg{margin-top:3px;color:var(--cim)}.plan.vip svg{color:var(--lime)}
+.uye .kucuk{margin-top:30px;color:var(--soluk);max-width:78ch}
+
+.soru{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px 80px}
+details{border-bottom:1px solid var(--cizgi)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.soru details:first-child summary{padding-top:4px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-inline-end:4px;border:solid var(--cim);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding-bottom:24px;color:var(--soluk)}
+.gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.diller{margin-top:clamp(64px,8vw,104px);padding-top:44px;border-top:1px solid var(--cizgi);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 80px}
+.diller ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:600;color:var(--soluk)}
+
+.son{position:relative;overflow:clip;background:radial-gradient(60% 90% at 50% 110%,#2a8a4e,#0000),var(--gece)}
+.son .en{position:relative}
+.son .logo{width:112px;border-radius:28px;margin:0 auto 30px;box-shadow:0 24px 60px #0008}
+.yaz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(60px,8vw,96px);text-align:start}
+.yaz>div{border-radius:26px;background:#ffffff14;padding:30px 32px}
+.yaz p{color:#c9dccf;margin:8px 0 14px}
+.yaz a{font-weight:700;text-decoration-color:var(--lime);text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+
+footer{background:var(--gece);color:#a9c1b1;font-size:15px;padding-block:44px}
+footer .en{display:grid;gap:24px}
+footer .ust{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer .marka{color:#fff;margin-inline-end:auto}
+footer .ust a:not(.marka){padding:8px 0;text-decoration:none;font-weight:600}
+footer .ust a:not(.marka):hover{text-decoration:underline;text-underline-offset:5px}
+footer p{max-width:96ch;font-size:14px}
+
+@media(max-width:1120px){nav{display:none}}
+@media(max-width:900px){
+ .mac,.soru,.diller,.planlar,.uclu{grid-template-columns:minmax(0,1fr)}
+ .sec{margin-inline:0}
+ .pano{height:560px}
+ .sahne{height:470px}.gol{margin-left:50px}
+ .sahne .sol{margin-left:-350px}.sahne .sag{margin-left:78px}
+}
+@media(max-width:600px){
+ body{font-size:16px}.gir,.kapak .gir{font-size:17px}
+ header .en{height:68px;gap:14px}.marka img{width:40px;height:40px}.marka{font-size:21px}
+ header .dug{display:none}.dilsec select{max-width:128px;padding-inline-end:8px}
+ .mag{flex-direction:column}
+ .sahne{height:420px;margin-top:42px}
+ .sahne .on{width:236px;margin-left:-118px}.sahne .sol,.sahne .sag{width:206px}
+ .sahne .sol{margin-left:-236px}.sahne .sag{margin-left:30px}
+ .gol{top:auto;bottom:26px;margin-left:0;transform:translateX(-50%);white-space:nowrap;animation:none}
+ .tel{border-width:6px;border-radius:36px}.tel img{border-radius:30px}
+ .pano{border-radius:28px;height:500px;padding-top:36px}.pano .tel{width:min(290px,84%)}
+ .uclu>div,.plan{padding-inline:26px}.yaz{grid-template-columns:minmax(0,1fr)}
+ footer .marka{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){.gol{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2.600v18.800c0 .8.900 1.300 1.600.9l15-9.400c.7-.4.7-1.400 0-1.800l-15-9.400C5.900 1.300 5 1.800 5 2.600z"></path></symbol>
+ <symbol id="tlf" viewBox="0 0 24 24"><path fill="currentColor" d="M8 1h8a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3zm2 18v1.500h4V19z"></path></symbol>
+ <symbol id="var" viewBox="0 0 24 24"><path d="m5 13 5 5L20 7"></path></symbol>
+</svg>
+
+<header><div class="en">
+ <a class="marka" href="#ust" aria-label="Banko Bilen"><img src="../img/logo.webp" alt="" width="44" height="44"><span>BANKO <i>BİLEN</i></span></a>
+ <nav aria-label="Ana menü"><a href="#canli">Laga langsung</a><a href="#analiz">Analisis</a><a href="#uyelik">Keanggotaan</a><a href="#sorular">Pertanyaan</a><a href="#iletisim">Kontak</a></nav>
+ <label class="dilsec"><span class="gz">Bahasa</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"></path></svg><select id="dilsec"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="sw">Kiswahili</option><option value="id" selected="">Bahasa Indonesia</option><option value="el">Ελληνικά</option><option value="pl">Polski</option><option value="ro">Română</option><option value="hr">Hrvatski</option><option value="hu">Magyar</option><option value="nl">Nederlands</option></select></label>
+ <a class="dug" href="#indir">Unduh aplikasi</a>
+</div></header>
+
+<main id="ust">
+<section class="koyu kapak">
+ <div class="zemin" aria-hidden="true"><svg viewBox="0 0 1900 760" preserveAspectRatio="none" fill="none" stroke="#dfffe8" stroke-width="4" opacity=".4"><path d="M100 0v760M1800 0v760M950 0v760M100 6h1700M100 754h1700M100 190h230v380H100M1800 190h-230v380h230"></path><ellipse cx="950" cy="380" rx="250" ry="190"></ellipse></svg></div>
+ <div class="en orta">
+  <h1>Skor langsung dan analisis pertandingan dalam satu aplikasi</h1>
+  <p class="gir">Ikuti laga dari liga di seluruh dunia secara langsung dan baca analisis pakar untuk pertandingan hari ini. Ada gol di laga yang kamu ikuti? Kamu langsung tahu.</p>
+  <div class="mag" id="indir">
+    <a class="dug" href="https://play.google.com/store/apps/details?id=com.bankobilen.bet_predict"><svg aria-hidden="true"><use href="#play"></use></svg><span>Unduh di Google Play</span></a>
+    <a class="dug iki" href="https://apps.apple.com/app/id1540500099"><svg aria-hidden="true"><use href="#tlf"></use></svg><span>Unduh di App Store</span></a>
+   </div>
+  <p class="kucuk">Skor langsung dan fitur dasar gratis. Untuk usia 18 tahun ke atas.</p>
+  <div class="sahne">
+   <div class="tel sol"><img src="../img/id/canli.webp" width="680" height="1263" alt=""></div>
+   <div class="tel on"><img src="../img/id/atak.webp" width="680" height="1263" alt=""></div>
+   <div class="tel sag"><img src="../img/id/skor.webp" width="680" height="1263" alt=""></div>
+   <div class="gol"><img src="../img/logo.webp" alt="" width="44" height="44"><span><b>GOOOL!</b><bdi>5’ Benfica 0 - 1 Sporting CP</bdi></span></div>
+  </div>
+ </div>
+</section>
+
+<section class="bant acik" id="canli"><div class="en mac">
+ <div>
+  <h2>Tidak tayang di TV? Kamu tetap ada di laga</h2>
+  <p class="gir">Ketuk sebuah laga dan lihat langkah demi langkah apa yang terjadi di lapangan.</p>
+  <div class="sec" role="tablist" aria-label="Canlı maç ekranları">
+   <button role="tab" id="s1" aria-controls="ekran" aria-selected="true" data-e="atak" tabindex="0"><h3>Tampilan lapangan</h3><p class="alt">Grafik tekanan yang menunjukkan tim mana yang sedang menekan</p></button>
+   <button role="tab" id="s2" aria-controls="ekran" aria-selected="false" data-e="gol" tabindex="-1"><h3>Momen gol</h3><p class="alt">Pencetak gol, assist, kartu, dan pergantian lengkap dengan nama pemain</p></button>
+   <button role="tab" id="s3" aria-controls="ekran" aria-selected="false" data-e="istatistik" tabindex="-1"><h3>Statistik</h3><p class="alt">Statistik pertandingan seperti penguasaan bola dan tembakan</p></button>
+   <button role="tab" id="s4" aria-controls="ekran" aria-selected="false" data-e="bildirim" tabindex="-1"><h3>Notifikasi</h3><p class="alt">Notifikasi gol, jeda, dan akhir laga untuk pertandingan yang kamu ikuti</p></button>
+  </div>
+ </div>
+ <div class="pano"><div class="tel" id="ekran" role="tabpanel" aria-labelledby="s1">
+  <img data-e="atak" src="../img/id/atak.webp" width="680" height="1263" alt="">
+  <img data-e="gol" src="../img/id/gol.webp" width="680" height="1263" alt="" hidden="">
+  <img data-e="istatistik" src="../img/id/istatistik.webp" width="680" height="1263" alt="" hidden="">
+  <img data-e="bildirim" src="../img/id/bildirim.webp" width="680" height="1263" alt="" hidden="">
+ </div></div>
+</div></section>
+
+<section class="koyu bant" id="analiz"><div class="en">
+ <div class="orta"><h2>Semua yang perlu dibaca sebelum kick-off</h2><p class="gir">Tim pakar kami memilih dan mengulas laga setiap hari. Saat laga dimulai, analisis dan skor langsung ada di satu layar.</p></div>
+ <div class="uclu">
+  <div><div><h3>Pilihan pakar</h3><p>Analisis sepak bola terpisah untuk hasil laga, total gol, dan babak pertama / akhir</p></div><div class="tel"><img loading="lazy" src="../img/id/uzman.webp" width="680" height="1263" alt=""></div></div>
+  <div><div><h3>Analisis skor</h3><p>Analisis skor untuk 10 laga menonjol setiap hari</p></div><div class="tel"><img loading="lazy" src="../img/id/skor.webp" width="680" height="1263" alt=""></div></div>
+  <div><div><h3>Babak pertama dan akhir</h3><p>Skor dan analisis di layar yang sama selama pertandingan</p></div><div class="tel"><img loading="lazy" src="../img/id/iyms.webp" width="680" height="1263" alt=""></div></div>
+ </div>
+</div></section>
+
+<section class="bant uye" id="uyelik"><div class="en orta">
+ <h2>Mulai gratis, jadi anggota jika mau</h2>
+ <p class="gir">Setiap hari ada prediksi gratis dari tim pakar kami dan prediksi AI gratis di aplikasi.</p>
+ <div class="planlar" id="planlar"><div class="plan"><h3>Gratis</h3><ul><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Prediksi gratis dari pakar kami setiap hari</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Jatah harian prediksi AI gratis</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Skor langsung dan hasil sepak bola dari liga di seluruh dunia</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Statistik pertandingan seperti penguasaan bola dan tembakan</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Notifikasi gol, jeda, dan akhir laga untuk pertandingan yang kamu ikuti</span></li></ul></div><div class="plan vip"><h3>VIP</h3><ul><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Semua yang ada di Gratis</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Pertandingan yang dipilih setiap hari oleh tim pakar kami</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Laga bintang hari ini dan kemungkinan kejutan</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Analisis sepak bola terpisah untuk hasil laga, total gol, dan babak pertama / akhir</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Analisis skor untuk 10 laga menonjol setiap hari</span></li></ul></div><div class="plan"><h3>Banko Analiz</h3><ul><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Semua yang ada di Gratis</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Analisis statistik mendalam untuk laga menonjol hari ini</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Nilai kekuatan dalam persen untuk setiap pilihan</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Hasil kemarin laga demi laga, yang tepat dan yang meleset bersama-sama</span></li><li><svg aria-hidden="true"><use href="#var"></use></svg><span>Analisis skor untuk 10 laga menonjol setiap hari</span></li></ul></div></div>
+ <p class="kucuk">Langganan diperpanjang otomatis dan bisa kamu batalkan kapan saja dari akun toko.</p>
+</div></section>
+
+
+<section class="bant acik" id="sorular"><div class="en soru">
+ <h2>Pertanyaan umum</h2>
+ <div>
+  <details open=""><summary>Apakah aplikasinya gratis?</summary><p>Skor langsung dan fitur dasar gratis. Keanggotaan VIP dan Banko Analiz membuka analisis tambahan.</p></details>
+  <details><summary>Saya ganti ponsel. Bagaimana keanggotaan saya?</summary><p>Jika ganti ponsel atau memasang ulang aplikasi, gunakan "Pulihkan Pembelian" untuk mendapatkan kembali keanggotaanmu.</p></details>
+  <details><summary>Bagaimana cara membatalkan keanggotaan?</summary><p>Kamu bisa membatalkannya di bagian langganan akun Google Play atau App Store.</p></details>
+  <details><summary>Apa yang saya dapat jika mengundang teman?</summary><p>Bagikan tautan undanganmu dan dapatkan hari VIP saat teman yang kamu undang memakai aplikasi.</p></details>
+  <details><summary>Apakah Banko Bilen menawarkan perjudian?</summary><p>Banko Bilen adalah aplikasi analisis olahraga untuk informasi dan hiburan. Aplikasi ini tidak menyediakan layanan perjudian dan tidak menautkan ke situs semacam itu. Tidak ada analisis yang menjamin hasil. Untuk pengguna berusia 18 tahun ke atas.</p></details>
+ </div>
+</div>
+<div class="en"><div class="diller"><h3>Aplikasi dalam 17 bahasa</h3><ul id="diller"><li lang="tr"><a href="../tr/" data-dil="tr" hreflang="tr">Türkçe</a></li><li lang="en"><a href="../en/" data-dil="en" hreflang="en">English</a></li><li lang="de"><a href="../de/" data-dil="de" hreflang="de">Deutsch</a></li><li lang="fr"><a href="../fr/" data-dil="fr" hreflang="fr">Français</a></li><li lang="es"><a href="../es/" data-dil="es" hreflang="es">Español</a></li><li lang="it"><a href="../it/" data-dil="it" hreflang="it">Italiano</a></li><li lang="pt"><a href="../pt/" data-dil="pt" hreflang="pt">Português</a></li><li lang="ar"><a href="../ar/" data-dil="ar" hreflang="ar">العربية</a></li><li lang="ru"><a href="../ru/" data-dil="ru" hreflang="ru">Русский</a></li><li lang="sw"><a href="../sw/" data-dil="sw" hreflang="sw">Kiswahili</a></li><li lang="id"><a href="../id/" data-dil="id" hreflang="id" aria-current="true">Bahasa Indonesia</a></li><li lang="el"><a href="../el/" data-dil="el" hreflang="el">Ελληνικά</a></li><li lang="pl"><a href="../pl/" data-dil="pl" hreflang="pl">Polski</a></li><li lang="ro"><a href="../ro/" data-dil="ro" hreflang="ro">Română</a></li><li lang="hr"><a href="../hr/" data-dil="hr" hreflang="hr">Hrvatski</a></li><li lang="hu"><a href="../hu/" data-dil="hu" hreflang="hu">Magyar</a></li><li lang="nl"><a href="../nl/" data-dil="nl" hreflang="nl">Nederlands</a></li></ul></div></div></section>
+
+<section class="koyu bant son" id="iletisim"><div class="en orta">
+ <img class="logo" src="../img/logo.webp" alt="Banko Bilen logosu" width="112" height="112">
+ <h2>Ikuti laga berikutnya bersama Banko Bilen</h2>
+ <div class="mag">
+    <a class="dug" href="https://play.google.com/store/apps/details?id=com.bankobilen.bet_predict"><svg aria-hidden="true"><use href="#play"></use></svg><span>Unduh di Google Play</span></a>
+    <a class="dug iki" href="https://apps.apple.com/app/id1540500099"><svg aria-hidden="true"><use href="#tlf"></use></svg><span>Unduh di App Store</span></a>
+   </div>
+ <div class="yaz">
+  <div><h3>Bantuan</h3><p>Ada masalah dengan keanggotaan atau aplikasi?</p><a href="mailto:bankobilen@gmail.com?subject=Destek">bankobilen@gmail.com</a></div>
+  <div><h3>Kerja sama</h3><p>Tulis ke alamat yang sama dengan usulan untuk merek atau bisnismu.</p><a href="mailto:bankobilen@gmail.com?subject=%C4%B0%C5%9F%20birli%C4%9Fi">Ajukan kerja sama</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="en">
+ <div class="ust"><a class="marka" href="#ust" aria-label="Banko Bilen"><img src="../img/logo.webp" alt="" width="44" height="44"><span>BANKO <i>BİLEN</i></span></a>
+  <a href="https://www.instagram.com/bilenfootball">Instagram</a><a href="https://x.com/bankobilenai">X</a><a href="https://bankobilen.github.io/privacy-policy/destek.html">Bantuan</a><a href="https://bankobilen.github.io/privacy-policy/index.html">Kebijakan privasi</a></div>
+ <p>Banko Bilen adalah aplikasi analisis olahraga untuk informasi dan hiburan. Aplikasi ini tidak menyediakan layanan perjudian dan tidak menautkan ke situs semacam itu. Tidak ada analisis yang menjamin hasil. Untuk pengguna berusia 18 tahun ke atas.</p>
+ <p>Laga di layar dimainkan pada Desember 2026. Layar analisis menampilkan contoh pilihan yang tepat.</p>
+ <p>© 2026 Banko Bilen</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),yaz=d=>{try{localStorage.setItem('dil',d)}catch{}};
+$('dilsec').value='id';
+$('dilsec').onchange=e=>{yaz(e.target.value);location.href='../'+e.target.value+'/'};
+$('diller').onclick=e=>{const a=e.target.closest('[data-dil]');if(a)yaz(a.dataset.dil)};
+const sek=[...document.querySelectorAll('[role=tab]')];
+const goster=b=>{sek.forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});$('ekran').setAttribute('aria-labelledby',b.id);$('ekran').querySelectorAll('img').forEach(i=>i.hidden=i.dataset.e!==b.dataset.e)};
+sek.forEach((b,i)=>{b.tabIndex=i?-1:0;b.onclick=()=>goster(b);b.onkeydown=e=>{const y={ArrowDown:1,ArrowUp:-1}[e.key];if(y){e.preventDefault();const n=sek[(i+y+sek.length)%sek.length];goster(n);n.focus()}}});
+}
+</script>
+
+
+</body></html>
