@@ -1,0 +1,101 @@
+// Sayfa metinleri: tr, en, fr. Cumleler yalniz sayilardan kurulur.
+const c = (n, t, k) => `${n} ${n === 1 ? t : k}`;
+const ust = (n, a, b) => (n ? a : b);
+
+exports.tr = {
+  yol: 'bugunku-maclar', yerel: 'tr-TR', dilim: 'Europe/Istanbul', ana: 'Ana sayfa',
+  baslik: t => `Günün Maçları ve Futbol Tahminleri: ${t} | Banko Bilen`,
+  aciklama: t => `${t} günün maçları, başlama saatleri, kısa maç analizleri ve ücretsiz futbol tahmini. Büyük liglerin programı tek sayfada.`,
+  h1: 'Günün maçları ve futbol tahminleri', giris: 'Bugünkü maçların saatleri, öne çıkan karşılaşmaların kısa analizleri ve günün ücretsiz tahmini.',
+  saat: 'Saatler Türkiye saatidir.', saatYerel: 'Saatler bulunduğun yerin saatidir.',
+  menu: ['Ücretsiz tahmin', 'Analizler', 'Tüm maçlar'], bolum: 'Sayfa bölümleri', dil: 'Dil', indir: 'Uygulamayı indir',
+  tahmin: 'Günün ücretsiz tahmini', tahminAlt: 'Her gün bir maçın tahminini burada herkese açıyoruz. Diğer ücretsiz tahminler, uzman analizleri ve skor tahminleri Banko Bilen uygulamasında.',
+  tahminYok: 'Şu an burada açık bir tahmin yok. Güncel ücretsiz tahminler, uzman analizleri ve skor tahminleri Banko Bilen uygulamasında.',
+  analizler: 'Öne çıkan maçların analizleri', analizAlt: 'Form sırası eskiden yeniye: G galibiyet, B beraberlik, M mağlubiyet. Gol ortalamaları takımların son 10 resmî maçından.',
+  mac: (e, d) => `${e} - ${d} maç analizi`, form: 'Son 5 maç, eskiden yeniye', harf: { G: ['G', 'Galibiyet'], B: ['B', 'Beraberlik'], M: ['M', 'Mağlubiyet'] },
+  yer: 'Ligdeki yeri', yerDeger: (s, p) => `${s}. (${p} puan)`, atti: 'Maç başına attığı', yedi: 'Maç başına yediği',
+  program: 'Bugünkü maçlar, lig lig', programAlt: n => n ? `Seçtiğimiz liglerde bugün ${n} maç var.` : 'Seçtiğimiz liglerde bugün maç yok. Diğer liglerin maçları uygulamada.', ert: 'Ertelendi',
+  sss: [['Futbol analizleri neye göre hazırlanıyor?', 'Takımların son maçlarına, iç saha ve deplasman gollerine, puan durumuna ve aralarındaki son karşılaşmaya göre.'], ['Bu sayfa ne zaman yenileniyor?', 'Her gün yeni günün maçlarıyla yenilenir. Saat değişiklikleri, ertelemeler ve biten maçların skorları gün içinde işlenir.'], ['Tahminler kesin mi?', 'Hayır. Tahminler yorumdur, hiçbir sonuç garanti edilmez.']],
+  son: 'Maç başlayınca uygulamadan takip et', sonAlt: 'Canlı skor, gol bildirimi ve günün diğer analizleri Banko Bilen’de. iPhone ve Android için ücretsiz indirilir.', gp: 'Google Play’den indir', as: 'App Store’dan indir',
+  alt: '18 yaş ve üzeri içindir. Banko Bilen bir bahis sitesi değildir, bahis oynatmaz ve para yatırılmaz. İçerik bilgi amaçlıdır.', gizlilik: 'Gizlilik politikası',
+  ondalik: ',', skor: (e, s, d) => `${e} ${s} ${d}`,
+  f: { G: (a, n) => `${a} son ${n} maçını da kazandı`, M: (a, n) => `${a} üst üste ${n} maç kaybetti`, yenilmez: (a, n) => `${a} son ${n} maçında yenilmedi`, kazanamaz: (a, n) => `${a} son ${n} maçında kazanamadı`, g: (a, n) => `${a} son 5 maçında ${n > 1 ? n : 'yalnız bir'} galibiyet aldı`,
+    ikisi: x => `İki takım da${x}`, ve: ', ' },
+  ev: { cok: (a, n) => `${a} sahasındaki son 5 maçta ${n} gol attı.`, az: (a, n) => ust(n, `${a} sahasındaki son 5 maçta yalnız ${n} gol bulabildi.`, `${a} sahasındaki son 5 maçta gol atamadı.`), yer: (a, n) => `${a} sahasındaki son 5 maçta kalesinde ${n} gol gördü.`, yemez: (a, n) => ust(n, `${a} sahasındaki son 5 maçta yalnız ${n} gol yedi.`, `${a} sahasındaki son 5 maçta gol yemedi.`) },
+  dep: { cok: (a, n) => `${a} deplasmandaki son 5 maçta ${n} gol attı.`, az: (a, n) => ust(n, `${a} deplasmandaki son 5 maçta yalnız ${n} gol bulabildi.`, `${a} deplasmandaki son 5 maçta gol atamadı.`), yer: (a, n) => `${a} deplasmandaki son 5 maçta ${n} gol yedi.`, yemez: (a, n) => ust(n, `${a} deplasmandaki son 5 maçta yalnız ${n} gol yedi.`, `${a} deplasmandaki son 5 maçta gol yemedi.`) },
+  gol: { ust: n => `İki takımın son onar maçında gol çok: toplam 20 maçın ${n} tanesinde en az 3 gol vardı.`, alt: n => `İki takımın son onar maçı az gollü geçti: toplam 20 maçın ${n} tanesi en fazla 2 golle bitti.`, kg: n => `İki takımın son onar maçında, toplam 20 karşılaşmanın ${n} tanesinde iki taraf da gol attı.`, kgYok: n => `İki takımın son onar maçında, toplam 20 karşılaşmanın ${n} tanesinde taraflardan en az biri gol atamadı.` },
+  h2h: (t, s) => `Aralarındaki son maç ${t} tarihinde oynandı: ${s}.`,
+  secim: { ms: a => `${a} kazanır`, x: 'Beraberlik', cs: a => `${a} kazanır ya da berabere`, s12: 'Beraberlik olmaz', ust: (n, iy) => `${iy ? 'İlk yarı ' : ''}${n},5 Üst`, alt: (n, iy) => `${iy ? 'İlk yarı ' : ''}${n},5 Alt`, kg: 'Karşılıklı gol var', kgYok: 'Karşılıklı gol yok',
+    ustA: (n, iy) => `${iy ? 'İlk yarıda' : 'Maçta'} en az ${n + 1} gol olur.`, altA: (n, iy) => n ? `${iy ? 'İlk yarıda' : 'Maçta'} en fazla ${n} gol olur.` : `${iy ? 'İlk yarıda' : 'Maçta'} gol olmaz.` },
+};
+
+exports.en = {
+  yol: 'football-predictions-today', yerel: 'en-GB', dilim: 'UTC', ana: 'Home',
+  baslik: t => `Football Predictions and Matches Today: ${t} | Banko Bilen`,
+  aciklama: t => `Football matches on ${t}: kick-off times, short match analysis and a free football prediction. Fixtures from the major leagues on one page.`,
+  h1: 'Today’s football predictions and matches', giris: 'Kick-off times for today’s matches, short analysis of the main fixtures and a free prediction.',
+  saat: 'Times are in GMT.', saatYerel: 'Times are shown in your local time.',
+  menu: ['Free prediction', 'Analysis', 'All matches'], bolum: 'Page sections', dil: 'Language', indir: 'Get the app',
+  tahmin: 'Free football prediction of the day', tahminAlt: 'We open one match prediction here for everyone each day. More free predictions, expert analysis and correct score predictions are in the Banko Bilen app.',
+  tahminYok: 'There is no open prediction here right now. Current free predictions, expert analysis and correct score predictions are in the Banko Bilen app.',
+  analizler: 'Football analysis of the main matches', analizAlt: 'Form runs from oldest to newest: W win, D draw, L loss. Goal averages come from each team’s last 10 competitive matches.',
+  mac: (e, d) => `${e} vs ${d} analysis`, form: 'Last 5 matches, oldest to newest', harf: { G: ['W', 'Win'], B: ['D', 'Draw'], M: ['L', 'Loss'] },
+  yer: 'League position', yerDeger: (s, p) => `${s} (${p} pts)`, atti: 'Scored per match', yedi: 'Conceded per match',
+  program: 'Today’s matches by league', programAlt: n => n ? `There ${n === 1 ? 'is 1 match' : `are ${n} matches`} today in the leagues we cover here.` : 'No matches today in the leagues we cover here. Other leagues are in the app.', ert: 'Postponed',
+  sss: [['What is the football analysis based on?', 'Each team’s recent matches, home and away goals, the league table and the last meeting between the two sides.'], ['When is this page updated?', 'Every day with the new day’s matches. Time changes, postponements and final scores are added during the day.'], ['Are the predictions certain?', 'No. Predictions are opinions and no result is guaranteed.']],
+  son: 'Follow the match in the app', sonAlt: 'Live scores, goal alerts and the rest of the day’s analysis are in Banko Bilen. Free to download for iPhone and Android.', gp: 'Get it on Google Play', as: 'Download on the App Store',
+  alt: 'For people aged 18 and over. Banko Bilen is not a betting site: it takes no bets and no deposits. Content is for information only.', gizlilik: 'Privacy policy',
+  ondalik: '.', skor: (e, s, d) => `${e} ${s} ${d}`,
+  f: { G: (a, n) => `${a} have won their last ${n} matches`, M: (a, n) => `${a} have lost ${n} matches in a row`, yenilmez: (a, n) => `${a} are unbeaten in ${n} matches`, kazanamaz: (a, n) => `${a} are without a win in ${n} matches`, g: (a, n) => `${a} have ${n > 1 ? `won ${n}` : 'won only one'} of their last 5 matches`,
+    ikisi: x => `Both teams${x}`, ve: ', while ' },
+  ev: { cok: (a, n) => `${a} have scored ${c(n, 'goal', 'goals')} in their last 5 home matches.`, az: (a, n) => ust(n, `${a} have scored only ${c(n, 'goal', 'goals')} in their last 5 home matches.`, `${a} have not scored in their last 5 home matches.`), yer: (a, n) => `${a} have conceded ${n} goals in their last 5 home matches.`, yemez: (a, n) => ust(n, `${a} have conceded only ${c(n, 'goal', 'goals')} in their last 5 home matches.`, `${a} have not conceded in their last 5 home matches.`) },
+  dep: { cok: (a, n) => `${a} have scored ${c(n, 'goal', 'goals')} in their last 5 away matches.`, az: (a, n) => ust(n, `${a} have scored only ${c(n, 'goal', 'goals')} in their last 5 away matches.`, `${a} have not scored in their last 5 away matches.`), yer: (a, n) => `${a} have conceded ${n} goals in their last 5 away matches.`, yemez: (a, n) => ust(n, `${a} have conceded only ${c(n, 'goal', 'goals')} in their last 5 away matches.`, `${a} have not conceded in their last 5 away matches.`) },
+  gol: { ust: n => `Goals have been common: ${n} of the two teams’ last 20 matches combined had at least 3.`, alt: n => `Goals have been scarce: ${n} of the two teams’ last 20 matches combined ended with 2 or fewer.`, kg: n => `Both sides scored in ${n} of the two teams’ last 20 matches combined.`, kgYok: n => `At least one side failed to score in ${n} of the two teams’ last 20 matches combined.` },
+  h2h: (t, s) => `Their last meeting was in ${t}: ${s}.`,
+  secim: { ms: a => `${a} to win`, x: 'Draw', cs: a => `${a} to win or draw`, s12: 'No draw', ust: (n, iy) => `Over ${n}.5 goals${iy ? ' in the first half' : ''}`, alt: (n, iy) => `Under ${n}.5 goals${iy ? ' in the first half' : ''}`, kg: 'Both teams to score', kgYok: 'Both teams to score: no',
+    ustA: (n, iy) => `At least ${c(n + 1, 'goal', 'goals')} in the ${iy ? 'first half' : 'match'}.`, altA: (n, iy) => n ? `No more than ${c(n, 'goal', 'goals')} in the ${iy ? 'first half' : 'match'}.` : `No goals in the ${iy ? 'first half' : 'match'}.` },
+};
+
+const buts = n => c(n, 'but', 'buts');
+exports.fr = {
+  yol: 'pronostics-foot-du-jour', yerel: 'fr-FR', dilim: 'UTC', ana: 'Accueil',
+  baslik: t => `Pronostics Foot et Matchs du Jour : ${t} | Banko Bilen`,
+  aciklama: t => `Matchs de foot du ${t} : horaires, courtes analyses et un pronostic foot gratuit. Le programme des grands championnats sur une seule page.`,
+  h1: 'Pronostics foot et matchs du jour', giris: 'Les horaires des matchs du jour, une courte analyse des grandes affiches et un pronostic gratuit.',
+  saat: 'Les horaires sont en GMT.', saatYerel: 'Les horaires sont à ton heure locale.',
+  menu: ['Pronostic gratuit', 'Analyses', 'Tous les matchs'], bolum: 'Sections de la page', dil: 'Langue', indir: 'Télécharger l’app',
+  tahmin: 'Le pronostic foot gratuit du jour', tahminAlt: 'Chaque jour, nous ouvrons ici à tous le pronostic d’un match. Les autres pronostics gratuits, les analyses d’experts et les pronostics de score exact sont dans l’application Banko Bilen.',
+  tahminYok: 'Aucun pronostic n’est ouvert ici pour le moment. Les pronostics gratuits, les analyses d’experts et les pronostics de score exact sont dans l’application Banko Bilen.',
+  analizler: 'Analyses des grandes affiches', analizAlt: 'Forme du plus ancien au plus récent : V victoire, N nul, D défaite. Moyennes de buts sur les 10 derniers matchs officiels de chaque équipe.',
+  mac: (e, d) => `${e} - ${d} : analyse du match`, form: '5 derniers matchs, du plus ancien au plus récent', harf: { G: ['V', 'Victoire'], B: ['N', 'Nul'], M: ['D', 'Défaite'] },
+  yer: 'Classement', yerDeger: (s, p) => `${s}${s === 1 ? 'er' : 'e'} (${p} pts)`, atti: 'Buts marqués par match', yedi: 'Buts encaissés par match',
+  program: 'Les matchs du jour par championnat', programAlt: n => n ? `${c(n, 'match', 'matchs')} aujourd’hui dans les championnats suivis ici.` : 'Aucun match aujourd’hui dans les championnats suivis ici. Les autres championnats sont dans l’application.', ert: 'Reporté',
+  sss: [['Sur quoi reposent les analyses ?', 'Sur les derniers matchs des équipes, leurs buts à domicile et à l’extérieur, le classement et leur dernière confrontation.'], ['Quand la page est-elle mise à jour ?', 'Chaque jour avec les matchs du jour. Les changements d’horaire, les reports et les scores finaux sont ajoutés dans la journée.'], ['Les pronostics sont-ils sûrs ?', 'Non. Un pronostic est un avis, aucun résultat n’est garanti.']],
+  son: 'Suis le match dans l’application', sonAlt: 'Scores en direct, alertes de but et les autres analyses du jour sont dans Banko Bilen. Téléchargement gratuit sur iPhone et Android.', gp: 'Télécharger sur Google Play', as: 'Télécharger dans l’App Store',
+  alt: 'Réservé aux personnes de 18 ans et plus. Banko Bilen n’est pas un site de paris : aucun pari ni dépôt d’argent. Contenu fourni à titre d’information.', gizlilik: 'Politique de confidentialité',
+  ondalik: ',', skor: (e, s, d) => `${e} ${s} ${d}`,
+  f: { G: (a, n) => `${a} reste sur ${n} victoires de suite`, M: (a, n) => `${a} reste sur ${n} défaites de suite`, yenilmez: (a, n) => `${a} est invaincu depuis ${n} matchs`, kazanamaz: (a, n) => `${a} n’a plus gagné depuis ${n} matchs`, g: (a, n) => `${a} compte ${n > 1 ? `${n} victoires` : 'une seule victoire'} sur ses 5 derniers matchs`,
+    ikisi: x => `Même bilan des deux côtés : chaque équipe${x}`, ve: ', ' },
+  ev: { cok: (a, n) => `${a} a marqué ${buts(n)} sur ses 5 derniers matchs à domicile.`, az: (a, n) => ust(n, `${a} n’a marqué que ${buts(n)} sur ses 5 derniers matchs à domicile.`, `${a} n’a pas marqué sur ses 5 derniers matchs à domicile.`), yer: (a, n) => `${a} a encaissé ${buts(n)} sur ses 5 derniers matchs à domicile.`, yemez: (a, n) => ust(n, `${a} n’a encaissé que ${buts(n)} sur ses 5 derniers matchs à domicile.`, `${a} n’a pas encaissé de but sur ses 5 derniers matchs à domicile.`) },
+  dep: { cok: (a, n) => `${a} a marqué ${buts(n)} sur ses 5 derniers déplacements.`, az: (a, n) => ust(n, `${a} n’a marqué que ${buts(n)} sur ses 5 derniers déplacements.`, `${a} n’a pas marqué sur ses 5 derniers déplacements.`), yer: (a, n) => `${a} a encaissé ${buts(n)} sur ses 5 derniers déplacements.`, yemez: (a, n) => ust(n, `${a} n’a encaissé que ${buts(n)} sur ses 5 derniers déplacements.`, `${a} n’a pas encaissé de but sur ses 5 derniers déplacements.`) },
+  gol: { ust: n => `Les buts sont fréquents : ${n} des 20 derniers matchs des deux équipes réunies en ont compté au moins 3.`, alt: n => `Les buts sont rares : ${n} des 20 derniers matchs des deux équipes réunies se sont terminés avec 2 buts au plus.`, kg: n => `Les deux camps ont marqué dans ${n} des 20 derniers matchs des deux équipes réunies.`, kgYok: n => `Au moins un camp n’a pas marqué dans ${n} des 20 derniers matchs des deux équipes réunies.` },
+  h2h: (t, s) => `Leur dernière confrontation date ${/^[aeiouéèhâ]/i.test(t) ? 'd’' : 'de '}${t} : ${s}.`,
+  secim: { ms: a => `Victoire : ${a}`, x: 'Match nul', cs: a => `${a} gagne ou match nul`, s12: 'Pas de match nul', ust: (n, iy) => `Plus de ${n},5 buts${iy ? ' en 1re mi-temps' : ''}`, alt: (n, iy) => `Moins de ${n},5 buts${iy ? ' en 1re mi-temps' : ''}`, kg: 'Les deux équipes marquent', kgYok: 'Une équipe au moins ne marque pas',
+    ustA: (n, iy) => `Au moins ${buts(n + 1)} ${iy ? 'en première mi-temps' : 'dans le match'}.`, altA: (n, iy) => n ? `${buts(n)} au maximum ${iy ? 'en première mi-temps' : 'dans le match'}.` : `Aucun but ${iy ? 'en première mi-temps' : 'dans le match'}.` },
+};
+
+// kimlik: [tr, en, fr]. Kimlikler sunucudaki CANLI_ANA_LIGLER / CANLI_IKINCI_LIGLER listesinden.
+exports.LIG = [
+  [261, 'UEFA Şampiyonlar Ligi', 'UEFA Champions League', 'Ligue des champions'], [260, 'UEFA Avrupa Ligi', 'UEFA Europa League', 'Ligue Europa'], [8918, 'UEFA Konferans Ligi', 'UEFA Conference League', 'Ligue Conférence'],
+  [108, 'Türkiye Süper Lig', 'Turkey Süper Lig', 'Turquie Süper Lig'], [136, 'İngiltere Premier Lig', 'England Premier League', 'Angleterre Premier League'], [107, 'İspanya La Liga', 'Spain La Liga', 'Espagne La Liga'],
+  [139, 'İtalya Serie A', 'Italy Serie A', 'Italie Serie A'], [945, 'Almanya Bundesliga', 'Germany Bundesliga', 'Allemagne Bundesliga'], [11682, 'Fransa Ligue 1', 'France Ligue 1', 'France Ligue 1'],
+  [88, 'Portekiz Premier Lig', 'Portugal Primeira Liga', 'Portugal Primeira Liga'], [450, 'Hollanda Eredivisie', 'Netherlands Eredivisie', 'Pays-Bas Eredivisie'], [9399, 'Belçika Pro Lig', 'Belgium Pro League', 'Belgique Pro League'],
+  [131, 'Türkiye Kupası', 'Turkish Cup', 'Coupe de Turquie'], [388, 'İngiltere EFL Kupası', 'England EFL Cup', 'Angleterre EFL Cup'], [841, 'İspanya Kral Kupası', 'Spain Copa del Rey', 'Espagne Copa del Rey'], [105, 'Almanya Kupası', 'German Cup', 'Coupe d’Allemagne'],
+  [9422, 'İngiltere Championship', 'England Championship', 'Angleterre Championship'], [113, 'İspanya La Liga 2', 'Spain La Liga 2', 'Espagne La Liga 2'], [135, 'İtalya Serie B', 'Italy Serie B', 'Italie Serie B'],
+  [956, 'Almanya 2. Bundesliga', 'Germany 2. Bundesliga', 'Allemagne 2. Bundesliga'], [11681, 'Fransa Ligue 2', 'France Ligue 2', 'France Ligue 2'], [9462, 'Türkiye 1. Lig', 'Turkey 1. Lig', 'Turquie 1. Lig'],
+  [259, 'İskoçya Premiership', 'Scotland Premiership', 'Écosse Premiership'], [9403, 'Yunanistan Süper Lig', 'Greece Super League', 'Grèce Super League'], [11794, 'İsviçre Süper Ligi', 'Switzerland Super League', 'Suisse Super League'],
+  [957, 'Avusturya Bundesliga', 'Austria Bundesliga', 'Autriche Bundesliga'], [50, 'Danimarka Süper Lig', 'Denmark Superliga', 'Danemark Superliga'], [116, 'İsveç Allsvenskan', 'Sweden Allsvenskan', 'Suède Allsvenskan'], [132, 'Norveç Eliteserien', 'Norway Eliteserien', 'Norvège Eliteserien'],
+  [11647, 'Suudi Arabistan Pro Ligi', 'Saudi Pro League', 'Arabie saoudite Pro League'], [338, 'ABD MLS', 'USA MLS', 'États-Unis MLS'], [8081, 'Brezilya Serie A', 'Brazil Serie A', 'Brésil Serie A'], [10790, 'Arjantin Premier Ligi', 'Argentina Liga Profesional', 'Argentine Liga Profesional'],
+];
+// Kaynagin Turkce yazdigi yer adlari: kelime -> [en, fr]
+exports.AD = { Marsilya: ['Marseille', 'Marseille'], Lizbon: ['CP', 'CP'], Sofya: ['Sofia', 'Sofia'], Prag: ['Prague', 'Prague'], Kopenhag: ['Copenhagen', 'Copenhague'], Varşova: ['Warsaw', 'Varsovie'], Tiflis: ['Tbilisi', 'Tbilissi'], Kızılyıldız: ['Red Star Belgrade', 'Étoile Rouge'], 'Kızıl Yıldız': ['Red Star Belgrade', 'Étoile Rouge'], Atina: ['Athens', 'Athènes'], Selanik: ['Thessaloniki', 'Salonique'], Belgrad: ['Belgrade', 'Belgrade'], Bükreş: ['Bucharest', 'Bucarest'], Viyana: ['Vienna', 'Vienne'], Moskova: ['Moscow', 'Moscou'], Brugge: ['Brugge', 'Bruges'] };
