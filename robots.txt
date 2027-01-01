@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://bankobilenapp.com/sitemap.xml
+Sitemap: https://bankobilenapp.com/sitemap-maclar.xml
