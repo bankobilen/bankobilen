@@ -88,5 +88,6 @@ const s=document.getElementById('saat');
 if(s.dataset.yerel==='1')try{for(const t of document.querySelectorAll('time'))t.textContent=new Date(t.dateTime).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});s.textContent=s.dataset.metin}catch{}
 }
 </script>
+<script>/* kimliksiz ziyaret sayimi */try{navigator.sendBeacon('https://bet-predict-backend-production.up.railway.app/api/site-sayac/tanitim')}catch(e){}</script>
 </body>
 </html>
