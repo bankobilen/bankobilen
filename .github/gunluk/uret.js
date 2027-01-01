@@ -145,7 +145,9 @@ async function calis() {
     for (const x of p.m) if (LIGNO.has(x.l) && x.h && x.a && x.t) { const s = String(x.u?.s ?? ''); maclar.set(x.id, { id: x.id, h: x.h, a: x.a, l: x.l, t: x.t, s, skor: s === '4' && /^\d+$/.test(x.u.evs) && /^\d+$/.test(x.u.deps) ? `${x.u.evs}-${x.u.deps}` : '' }); }
   }
   const hepsi = [...maclar.values()].sort((a, b) => a.t - b.t), sayfaGunleri = DIL.map(d => [D[d].dilim, gun(SIMDI, D[d].dilim)]);
-  const gerek = hepsi.filter(m => LIGNO.get(m.l) < ANALIZ_LIG && m.s !== '13' && sayfaGunleri.some(([z, g]) => gun(m.t * 1000, z) === g));
+  const gunluk = hepsi.filter(m => m.s !== '13' && sayfaGunleri.some(([z, g]) => gun(m.t * 1000, z) === g));
+  // buyuk liglerde az mac varsa (hafta ici) analiz icin diger liglere de bakilir
+  const buyuk = gunluk.filter(m => LIGNO.get(m.l) < ANALIZ_LIG), gerek = buyuk.length < ONE * 2 ? gunluk : buyuk;
   const kuyruk = []; // ligler sirayla, istek siniri icin
   for (let i = 0; kuyruk.length < Math.min(EN_COK, gerek.length); i++) for (const [l] of D.LIG) { const m = gerek.filter(x => x.l === l)[i]; if (m && kuyruk.length < EN_COK) kuyruk.push(m); }
   const analiz = new Map(); let hata = 0;
