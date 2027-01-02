@@ -1,9 +1,10 @@
 # Gunun maclari sayfalarini yeniler. Saatler UTC; Turkiye = UTC+3.
-# 21:07 Turkiye'de yeni gun, 00:07 Ingilizce/Fransizca sayfada yeni gun, digerleri gun ici guncelleme.
+# GitHub zamanlamayi saatlerce geciktirebiliyor (2 Ocak: 2,5 ve 6 saat); sik denemeyle gecikme azalir.
 name: Gunun maclari
 on:
   schedule:
-    - cron: '7 0,6,12,18,21 * * *'
+    - cron: '23 1-23/2 * * *'
+    - cron: '41 0,21 * * *'
   workflow_dispatch:
 permissions:
   contents: write
