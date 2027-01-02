@@ -129,7 +129,7 @@ function sayfa(dil, maclar, analiz, bedava) {
     analiz: sec.length ? `<section class="bant ac" id="analizler"><div class="en"><h2>${L.analizler}</h2><p class="gir">${L.analizAlt}</p><div class="analiz">\n${sec.map(m => `<article id="${kim(m)}"><header><p>${lig(m)}, ${zaman(m.t * 1000)}</p><h3>${h(L.mac(adi(m.h), adi(m.a)))}</h3></header><p>${h(cumle(m))}</p><div class="iki">${takim(adi(m.h), m.v.e)}${takim(adi(m.a), m.v.d)}</div></article>`).join('\n')}\n</div></div></section>` : '',
     program: L.program, programAlt: L.programAlt(bugun.length),
     liste: D.LIG.map(([l]) => bugun.filter(x => x.l === l)).filter(x => x.length).map(x => `<section><h3>${lig(x[0])}</h3><ul>${x.map(m => `<li>${zaman(m.t * 1000)}<span>${h(adi(m.h))} - ${h(adi(m.a))}</span>${m.s === '13' ? `<em>${L.ert}</em>` : m.skor ? `<b>${m.skor}</b>` : ''}</li>`).join('')}</ul></section>`).join('\n'),
-    sss: L.sss.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join(''), son: L.son, sonAlt: L.sonAlt, gp: L.gp, as: L.as, alt: L.alt, gizlilik: L.gizlilik, yil: bu.slice(0, 4) };
+    sss: L.sss.map(([a, b]) => `<div><h3>${a}</h3><p>${b}</p></div>`).join(''), son: L.son, sonAlt: L.sonAlt, gp: L.gp, indK: L.indK, w1: L.w1, w2: L.w2, as: L.as, alt: L.alt, gizlilik: L.gizlilik, yil: bu.slice(0, 4) };
   const s = fs.readFileSync(path.join(__dirname, 'sablon.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => { if (V[k] === undefined) throw new Error('sablon: ' + k); return V[k]; });
   return { s, ozet: `${dil} ${bu}: ${bugun.length} mac, ${sec.length} analiz, tahmin ${u ? 'var' : 'yok'}`, url: url(dil), yol: path.join(KOK, dil, L.yol, 'index.html') };
 }
