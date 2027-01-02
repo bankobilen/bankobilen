@@ -113,7 +113,9 @@ function sayfa(dil, maclar, analiz, bedava) {
     return c.join(' ');
   };
   const takim = (a, x) => `<div><h4>${h(a)}</h4><ul class="form" aria-label="${h(L.form)}">${x.son.map(s => `<li class="${s}"><abbr title="${L.harf[s][1]}">${L.harf[s][0]}</abbr></li>`).join('')}</ul><dl>${x.sira ? `<div><dt>${L.yer}</dt><dd>${h(L.yerDeger(x.sira, x.puan))}</dd></div>` : ''}<div><dt>${L.atti}</dt><dd>${ort(x.a)}</dd></div><div><dt>${L.yedi}</dt><dd>${ort(x.y)}</dd></div></dl></div>`;
-  const u = bedava.map(m => ({ ...m, y: secimYaz(m.tur, m.h, m.a, L.secim) })).find(m => m.y && gun(m.ms, L.dilim) === bu);
+  // lig adi bizim listeden (sunucu Ligue 1'i Ingilizcede "League 1" yaziyor); mac bulunamazsa sunucununki
+  const bedavaLig = m => { const x = maclar.find(k => k.t * 1000 === m.ms && (slug(k.h) === slug(m.h) || slug(k.a) === slug(m.a))); return x ? lig(x) : m.lig; };
+  const u = bedava.map(m => ({ ...m, lig: bedavaLig(m), y: secimYaz(m.tur, m.h, m.a, L.secim) })).find(m => m.y && gun(m.ms, L.dilim) === bu);
   const tarih = new Date(bu + 'T12:00:00Z').toLocaleDateString(L.yerel, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^1 (?=\S+ \d{4}$)/, dil === 'fr' ? '1er ' : '1 '), gunAd = new Date(bu + 'T12:00:00Z').toLocaleDateString(L.yerel, { weekday: 'long', timeZone: 'UTC' });
   const url = d => `${A}${d}/${D[d].yol}/`, veri = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', '@id': url(dil), url: url(dil), name: L.baslik(tarih), description: L.aciklama(tarih), inLanguage: dil, dateModified: new Date(SIMDI).toISOString(), isPartOf: { '@type': 'WebSite', name: 'Banko Bilen', url: A } },
